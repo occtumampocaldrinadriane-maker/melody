@@ -2576,3 +2576,41 @@ body.dark-mode .star-container {
 
 
 
+
+
+/* =========================================
+   VISIT APING SAHUR GARDEN BUTTON
+========================================= */
+
+.visit-aping-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 14px 28px;
+
+    background: linear-gradient(135deg, #f8d9e8, #eec3d8);
+    color: #795267;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    box-shadow: 0 5px 15px rgba(120, 75, 100, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.visit-aping-button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #f4c8dc, #e9b4ce);
+    box-shadow: 0 8px 20px rgba(120, 75, 100, 0.2);
+}
+
+.visit-aping-button:focus-visible {
+    outline: 3px solid #b9789b;
+    outline-offset: 4px;
+}
