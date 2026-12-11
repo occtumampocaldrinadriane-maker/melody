@@ -11,7 +11,111 @@ enterButton.addEventListener("click", function () {
 
 });
 
+
+// =================================
+// APING SAHUR STYLE NAVBAR CONTROLS
+// =================================
+
+const dayButton = document.getElementById("day-button");
+const nightButton = document.getElementById("night-button");
+const sunsetButton = document.getElementById("sunset-button");
+const homeButton = document.getElementById("home-button");
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("garden-music-button");
+
+
+// DAY MODE
+
+dayButton.addEventListener("click", function () {
+
+    document.body.classList.remove("dark-mode");
+    document.body.classList.remove("sunset-mode");
+    document.body.classList.remove("rainy-mode");
+
+    document.getElementById("rainContainer").innerHTML = "";
+
+});
+
+
+// NIGHT MODE
+
+nightButton.addEventListener("click", function () {
+
+    document.body.classList.remove("sunset-mode");
+    document.body.classList.remove("rainy-mode");
+
+    document.body.classList.add("dark-mode");
+
+    document.getElementById("rainContainer").innerHTML = "";
+
+});
+
+
+// SUNSET MODE
+
+sunsetButton.addEventListener("click", function () {
+
+    document.body.classList.remove("dark-mode");
+    document.body.classList.remove("rainy-mode");
+
+    document.body.classList.add("sunset-mode");
+
+    document.getElementById("rainContainer").innerHTML = "";
+
+});
+
+
+// HOME BUTTON
+
+homeButton.addEventListener("click", function () {
+
+    gardenScreen.classList.remove("active");
+
+    welcomeScreen.style.display = "flex";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+// BACKGROUND MUSIC
+
+musicButton.addEventListener("click", async function () {
+
+    if (backgroundMusic.paused) {
+
+        try {
+
+            await backgroundMusic.play();
+
+            musicButton.textContent = "⏸ Pause";
+
+        } catch (error) {
+
+            console.log("Music could not be played:", error);
+
+            musicButton.textContent = "♫ Try Again";
+
+        }
+
+    } else {
+
+        backgroundMusic.pause();
+
+        musicButton.textContent = "♫ Music";
+
+    }
+
+});
+
+
+// =================================
 // INTERACTIVE FLOWERS
+// =================================
 
 const flowers = document.querySelectorAll(".flower");
 
@@ -21,7 +125,9 @@ const flowerMessage = document.getElementById("flowerMessage");
 
 const closeMessage = document.getElementById("closeMessage");
 
+
 // Open flower message
+
 flowers.forEach(function (flower) {
 
     flower.addEventListener("click", function () {
@@ -36,14 +142,19 @@ flowers.forEach(function (flower) {
 
 });
 
+
 // Close flower message
+
 closeMessage.addEventListener("click", function () {
 
     messageCard.classList.remove("show");
 
 });
 
+
+// =================================
 // MELODY'S LITTLE GARDEN CAT
+// =================================
 
 const gardenCat = document.getElementById("gardenCat");
 const catEmoji = document.getElementById("catEmoji");
@@ -51,10 +162,15 @@ const catMessage = document.getElementById("catMessage");
 const catMessageText = document.getElementById("catMessageText");
 
 const catMessages = [
+
     "Meow! Hello there! 🐾",
+
     "Psst... you're doing a great job today!",
+
     "This little garden is happier with you in it. 🌷",
+
     "Sending you a tiny purr of happiness! 🐈",
+
 ];
 
 let catMessageIndex = 0;
@@ -70,12 +186,17 @@ gardenCat.addEventListener("click", function () {
     catMessageIndex++;
 
     if (catMessageIndex >= catMessages.length) {
+
         catMessageIndex = 0;
+
     }
 
 });
 
+
+// =================================
 // HIDDEN SWEETS
+// =================================
 
 const sweets = document.querySelectorAll(".sweet");
 
@@ -93,56 +214,10 @@ sweets.forEach(function (sweet) {
 
 });
 
-// LIGHT AND DARK MODE
 
-const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("click", function () {
-
-    document.body.classList.toggle("dark-mode");
-
-    if (document.body.classList.contains("dark-mode")) {
-
-        themeToggle.textContent = "☀️ Day Mode";
-
-    } else {
-
-        themeToggle.textContent = "🌙 Night Mode";
-
-    }
-
-});
-
-// BACKGROUND MUSIC
-
-const musicToggle = document.getElementById("musicToggle");
-const backgroundMusic = document.getElementById("backgroundMusic");
-
-musicToggle.addEventListener("click", async function () {
-
-    if (backgroundMusic.paused) {
-
-        try {
-            await backgroundMusic.play();
-            musicToggle.textContent = "⏸ Pause Music";
-
-        } catch (error) {
-
-            console.log("Music could not be played:", error);
-            musicToggle.textContent = "🎵 Try Again";
-
-        }
-
-    } else {
-
-        backgroundMusic.pause();
-        musicToggle.textContent = "🎵 Play Music";
-
-    }
-
-});
-
+// =================================
 // FALLING FLOWER PETALS
+// =================================
 
 const petalContainer = document.getElementById("petalContainer");
 
@@ -169,7 +244,9 @@ for (let i = 0; i < 15; i++) {
         (12 + Math.random() * 12) + "px";
 
     petalContainer.appendChild(petal);
+
 }
+
 
 // =================================
 // MELODY'S LITTLE LETTER
@@ -179,7 +256,9 @@ const melodyOpenLetter = document.getElementById("openLetter");
 const melodyCloseLetter = document.getElementById("closeLetter");
 const melodyLetterOverlay = document.getElementById("letterOverlay");
 
+
 // OPEN LETTER
+
 melodyOpenLetter.addEventListener("click", function () {
 
     melodyLetterOverlay.classList.add("active");
@@ -188,7 +267,9 @@ melodyOpenLetter.addEventListener("click", function () {
 
 });
 
+
 // CLOSE LETTER
+
 function closeMelodyLetter() {
 
     melodyLetterOverlay.classList.remove("active");
@@ -197,26 +278,37 @@ function closeMelodyLetter() {
 
 }
 
+
 // CLOSE USING THE X BUTTON
+
 melodyCloseLetter.addEventListener("click", closeMelodyLetter);
 
+
 // CLOSE WHEN CLICKING OUTSIDE THE LETTER
+
 melodyLetterOverlay.addEventListener("click", function (event) {
 
     if (event.target === melodyLetterOverlay) {
+
         closeMelodyLetter();
+
     }
 
 });
 
+
 // CLOSE USING ESCAPE KEY
+
 document.addEventListener("keydown", function (event) {
 
     if (event.key === "Escape") {
+
         closeMelodyLetter();
+
     }
 
 });
+
 
 // =================================
 // HIDDEN GARDEN SURPRISE
@@ -226,117 +318,63 @@ const secretBottle = document.getElementById("secretBottle");
 const secretMessage = document.getElementById("secretMessage");
 const closeSecret = document.getElementById("closeSecret");
 
-// Open the surprise
+
+// OPEN THE SURPRISE
+
 secretBottle.addEventListener("click", function () {
+
     secretMessage.classList.add("active");
+
     document.body.style.overflow = "hidden";
+
 });
 
-// Close the surprise
+
+// CLOSE THE SURPRISE
+
 function closeSecretMessage() {
+
     secretMessage.classList.remove("active");
+
     document.body.style.overflow = "";
+
 }
 
 closeSecret.addEventListener("click", closeSecretMessage);
 
-// Close when clicking outside the card
+
+// CLOSE WHEN CLICKING OUTSIDE THE CARD
+
 secretMessage.addEventListener("click", function (event) {
+
     if (event.target === secretMessage) {
+
         closeSecretMessage();
+
     }
+
 });
 
-// Close using Escape key
+
+// CLOSE USING ESCAPE KEY
+
 document.addEventListener("keydown", function (event) {
+
     if (event.key === "Escape") {
+
         closeSecretMessage();
-    }
-});
-
-// =================================
-// SUNSET MODE
-// =================================
-
-const sunsetToggle = document.getElementById("sunsetToggle");
-
-sunsetToggle.addEventListener("click", function () {
-
-    document.body.classList.toggle("sunset-mode");
-
-    if (document.body.classList.contains("sunset-mode")) {
-        sunsetToggle.innerHTML = "☀️ Daytime Mode";
-    } else {
-        sunsetToggle.innerHTML = "🌅 Sunset Mode";
-    }
-
-});
-
-
-// =================================
-// RAINY GARDEN MODE
-// =================================
-
-const rainToggle = document.getElementById("rainToggle");
-const rainContainer = document.getElementById("rainContainer");
-
-let rainActive = false;
-
-function createRain() {
-
-    rainContainer.innerHTML = "";
-
-    for (let i = 0; i < 120; i++) {
-
-        const drop = document.createElement("span");
-
-        drop.classList.add("raindrop");
-
-        drop.style.left = Math.random() * 100 + "%";
-
-        drop.style.animationDuration =
-            (0.6 + Math.random() * 0.7) + "s";
-
-        drop.style.animationDelay =
-            (Math.random() * 3) + "s";
-
-        drop.style.opacity =
-            (0.3 + Math.random() * 0.7);
-
-        drop.style.height =
-            (15 + Math.random() * 20) + "px";
-
-        rainContainer.appendChild(drop);
-
-    }
-
-}
-
-rainToggle.addEventListener("click", function () {
-
-    rainActive = !rainActive;
-
-    document.body.classList.toggle("rainy-mode", rainActive);
-
-    if (rainActive) {
-
-        createRain();
-
-        rainToggle.textContent = "☀️ Stop Rain";
-
-    } else {
-
-        rainToggle.textContent = "🌧️ Rainy Day";
 
     }
 
 });
+
 
 // =================================
 // TWINKLING NIGHT STARS
 // =================================
 
 const starContainer = document.getElementById("starContainer");
+
 
 // CREATE STARS
 
@@ -346,15 +384,19 @@ for (let i = 0; i < 100; i++) {
 
     star.classList.add("star");
 
+
     // RANDOM STAR POSITION
 
     star.style.left = Math.random() * 100 + "%";
+
     star.style.top = Math.random() * 100 + "%";
+
 
     // RANDOM TWINKLING SPEED
 
     star.style.animationDuration =
         (1 + Math.random() * 3) + "s";
+
 
     // RANDOM ANIMATION DELAY
 
@@ -366,36 +408,39 @@ for (let i = 0; i < 100; i++) {
 }
 
 
-
-
+// =================================
 // STORYBOOK SCROLL REVEAL
+// =================================
 
 const storySections = document.querySelectorAll(".story-section");
 
 const storyObserver = new IntersectionObserver(
+
     function (entries) {
 
         entries.forEach(function (entry) {
 
             if (entry.isIntersecting) {
+
                 entry.target.classList.add("show");
+
             }
 
         });
 
     },
+
     {
         threshold: 0.25
     }
+
 );
 
 storySections.forEach(function (section) {
+
     storyObserver.observe(section);
+
 });
-
-
-
-
 
 
 // =====================================
@@ -403,12 +448,17 @@ storySections.forEach(function (section) {
 // =====================================
 
 const memoryJar = document.getElementById("memoryJar");
+
 const memoryOverlay = document.getElementById("memoryOverlay");
+
 const closeMemory = document.getElementById("closeMemory");
+
 const memoryMessage = document.getElementById("memoryMessage");
+
 const anotherMemory = document.getElementById("anotherMemory");
 
-// Little messages inside the jar
+
+// LITTLE MESSAGES INSIDE THE JAR
 
 const memoryMessages = [
 
@@ -434,13 +484,14 @@ const memoryMessages = [
 
 ];
 
-// Keep track of previously displayed messages
+
+// KEEP TRACK OF PREVIOUSLY DISPLAYED MESSAGES
 
 let remainingMemories = [];
 
 function getRandomMemory() {
 
-    // Refill the list when all messages have been displayed
+    // REFILL THE LIST WHEN ALL MESSAGES HAVE BEEN DISPLAYED
 
     if (remainingMemories.length === 0) {
 
@@ -457,7 +508,7 @@ function getRandomMemory() {
 }
 
 
-// Display a random memory
+// DISPLAY A RANDOM MEMORY
 
 function showMemory() {
 
@@ -466,7 +517,7 @@ function showMemory() {
 }
 
 
-// Open the memory jar
+// OPEN THE MEMORY JAR
 
 memoryJar.addEventListener("click", function () {
 
@@ -477,7 +528,7 @@ memoryJar.addEventListener("click", function () {
 });
 
 
-// Show another memory
+// SHOW ANOTHER MEMORY
 
 anotherMemory.addEventListener("click", function () {
 
@@ -486,7 +537,7 @@ anotherMemory.addEventListener("click", function () {
 });
 
 
-// Close the memory jar
+// CLOSE THE MEMORY JAR
 
 closeMemory.addEventListener("click", function () {
 
@@ -495,7 +546,7 @@ closeMemory.addEventListener("click", function () {
 });
 
 
-// Close when clicking outside the card
+// CLOSE WHEN CLICKING OUTSIDE THE CARD
 
 memoryOverlay.addEventListener("click", function (event) {
 
@@ -508,7 +559,7 @@ memoryOverlay.addEventListener("click", function (event) {
 });
 
 
-// Close using Escape key
+// CLOSE USING ESCAPE KEY
 
 document.addEventListener("keydown", function (event) {
 
